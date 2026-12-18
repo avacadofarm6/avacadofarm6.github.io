@@ -53,6 +53,8 @@
   .title h1 .a { color: var(--avo); }
   .title h1 .oops { color: var(--lamp); display: inline-block; animation: wobble 3.2s steps(1) infinite; }
   @keyframes wobble { 0%, 86%, 100% { transform: none; } 88% { transform: translateY(-.08em) rotate(-8deg); } 92% { transform: translateY(-.08em) rotate(8deg); } 96% { transform: none; } }
+  .why-a { display: inline-block; margin-top: 12px; font: 12px "Silkscreen", monospace; text-transform: uppercase; letter-spacing: .04em; color: var(--lamp); text-shadow: 2px 2px 0 var(--ink); pointer-events: auto; text-decoration: none; }
+  .why-a:hover { text-decoration: underline; }
   /* a sticky note pinned above the misspelled "a", pointing down at it */
   .title h1 .pin { position: relative; display: inline-block; width: 0; height: 1em; vertical-align: top; }
   .title h1 .pin-box { position: absolute; left: 0; bottom: calc(100% - .02em); width: 1em; display: flex; justify-content: center; }
@@ -287,6 +289,7 @@
         <a class="pbtn" href="#farm">▶ tour the farm</a>
         <a class="pbtn alt" href="#people">✿ for my students</a>
       </div>
+      <a class="why-a" href="#why">*yes, avacado with an a. here&rsquo;s why</a>
   </div>
   <div class="radio"><b class="px-font">📻 <span class="lbl">FARM RADIO</span></b><span id="radio">Day 45 on the farm. Tuning in...</span></div>
 </header>
@@ -469,7 +472,7 @@
   <span>revenue <b>$0</b></span>
   <span>spent to dec 17 <b>$28.16</b></span>
   <span>mistakes <b>48</b></span>
-  <span>agent commits <b>169</b></span>
+  <span>agent commits <b>170</b></span>
   <span>human <b>on duty</b></span>
 </div>
 
