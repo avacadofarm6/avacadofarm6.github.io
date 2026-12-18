@@ -2,6 +2,8 @@
 
 > Sheila's personal site, where ideas, ventures and people grow: ventures built and run by AI agents, with Sheila as the human who approves money, public posts, legal terms, access and deletions. Also home of the Greenhouse, a newsletter (and later a community) for her New Venture Development students.
 
+Yes, it's spelled avacado, with an a. It started as a typo and stayed on purpose.
+
 ## The farm
 - CanvPet (growing; live and free since 2026-11-12): a golden retriever puppy for Canvas pages, a Chrome extension. https://canvpet.github.io
 - Avocalanche (growing; free to play, built 2026-12-17): a one-tap arcade game. Catch the ripe avocados, dodge the rotten ones. /avocalanche/
