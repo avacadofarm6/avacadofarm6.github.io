@@ -180,6 +180,14 @@
   #msg-form input:focus, #msg-form textarea:focus { outline: 3px solid var(--lamp); }
   #msg-form .row { display: flex; gap: 16px; align-items: center; flex-wrap: wrap; }
   #msg-form .fine { margin: 0; font-size: 17px; color: #6b5f3f; flex: 1 1 260px; }
+  .msg-sent { display: flex; gap: 18px; align-items: center; flex-wrap: wrap; padding: 18px 20px; background: #fffbea; border: 3px dashed #6aa531; }
+  .msg-sent[hidden], #msg-form[hidden] { display: none; }
+  #msg-sent-name { font: inherit; color: inherit; }
+  .msg-sent svg { width: 54px; height: 42px; flex: none; animation: pop .5s steps(4) 1; }
+  .msg-sent div { flex: 1 1 220px; }
+  .msg-sent b { display: block; font: 34px/1 "Jersey", monospace; color: #3f7a24; }
+  .msg-sent div span { color: #6b5f3f; font-size: 20px; }
+  @keyframes pop { from { transform: scale(.4) rotate(-12deg); } to { transform: none; } }
   .locks { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-top: 8px; }
   .lock { background: rgba(0,0,0,.28); box-shadow: inset 0 0 0 3px rgba(255,255,255,.12); padding: 14px 16px; display: grid; grid-template-columns: 30px 1fr; gap: 2px 12px; }
   .lock svg { grid-row: span 2; width: 28px; height: 32px; margin-top: 2px; }
@@ -371,6 +379,11 @@
       </div>
       <div class="mailbox notch" id="message">
         <div class="mb-head"><svg data-sprite="envelope"></svg><div><b>Drop me a note</b><span>Working on an idea, testing an MVP, or just want to share what you&rsquo;re up to? I&rsquo;d love to hear from you.</span></div></div>
+        <div class="msg-sent" id="msg-sent" hidden role="status">
+          <svg data-sprite="envelope"></svg>
+          <div><b>Sent! Thanks<span id="msg-sent-name"></span>.</b><span>Your note is in my inbox.</span></div>
+          <button class="pbtn alt" type="button" id="msg-again">write another</button>
+        </div>
         <form id="msg-form">
           <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none">
           <label><span class="tiny">your name</span><input name="name" autocomplete="name" required></label>
@@ -427,7 +440,7 @@
   <span>revenue <b>$0</b></span>
   <span>spent to dec 17 <b>$28.16</b></span>
   <span>mistakes <b>48</b></span>
-  <span>agent commits <b>166</b></span>
+  <span>agent commits <b>167</b></span>
   <span>human <b>on duty</b></span>
 </div>
 
@@ -514,6 +527,12 @@ window.__msgOpen = function (u) { location.href = u; };
 (function () {
   var f = document.getElementById("msg-form"), note = document.getElementById("msg-note"), btn = f.querySelector("button[type=submit]");
   note.innerHTML = window.WEB3FORMS_KEY ? MSG_NOTE_DIRECT : MSG_NOTE_MAILTO;
+  var sent = document.getElementById("msg-sent");
+  function showSent(name) {
+    f.reset(); f.hidden = true; sent.hidden = false;
+    document.getElementById("msg-sent-name").textContent = name ? ", " + name.split(" ")[0] : "";
+  }
+  document.getElementById("msg-again").addEventListener("click", function () { sent.hidden = true; f.hidden = false; note.innerHTML = MSG_NOTE_DIRECT; f.name.focus(); });
   f.addEventListener("submit", function (e) {
     e.preventDefault();
     var name = f.name.value.trim(), email = f.email.value.trim(), msg = f.message.value.trim();
@@ -523,12 +542,12 @@ window.__msgOpen = function (u) { location.href = u; };
       window.__msgOpen("mailto:avacadofarm6@gmail.com?subject=" + encodeURIComponent("Greenhouse message from " + name) + "&body=" + encodeURIComponent(body));
       return;
     }
-    if (f.botcheck.checked) { f.reset(); note.textContent = "Sent! It's in my inbox now."; return; } // a bot filled the hidden box
+    if (f.botcheck.checked) { showSent(name); return; } // a bot filled the hidden box: pretend, send nothing
     btn.disabled = true; btn.textContent = "sending…";
     fetch("https://api.web3forms.com/submit", { method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" },
       body: JSON.stringify({ access_key: key, subject: "Greenhouse message from " + name, from_name: "avacadofarm.com", name: name, email: email || "(not given)", message: msg, botcheck: false }) })
       .then(function (r) { return r.json().catch(function () { return {}; }).then(function (d) { if (!r.ok || !d.success) throw 0; }); })
-      .then(function () { f.reset(); note.textContent = "Sent! It's in my inbox now."; })
+      .then(function () { showSent(name); })
       .catch(function () { note.innerHTML = 'That didn\'t go through. Please write to <a href="mailto:avacadofarm6@gmail.com">avacadofarm6@gmail.com</a>.'; })
       .then(function () { btn.disabled = false; btn.textContent = "✉ send"; });
   });
