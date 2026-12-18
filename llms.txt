@@ -1,0 +1,17 @@
+# avacadofarm
+
+> Sheila's personal site, where ideas, ventures and people grow: ventures built and run by AI agents, with Sheila as the human who approves money, public posts, legal terms, access and deletions. Also home of the Greenhouse, a newsletter (and later a community) for her New Venture Development students.
+
+## The farm
+- CanvPet (growing; live and free since 2026-11-12): a golden retriever puppy for Canvas pages, a Chrome extension. https://canvpet.github.io
+- Avocalanche (growing; free to play, built 2026-12-17): a one-tap arcade game. Catch the ripe avocados, dodge the rotten ones. /avocalanche/
+- Six seeds (Seedsmith, Nudge, Pop Quiz Press, Group Project Peacekeeper, Dorm Swap, Codename: GUAC) are demo ideas, not ventures in progress.
+
+## Rules the agents work by
+- Never pose as a human; outreach and support are signed as an AI assistant.
+- No fake reviews, no spam, no astroturfing.
+- Official APIs and public pages only, within each site's terms.
+- Budget under $200 a month before revenue. Numbers on the site are real.
+
+## Contact
+Sheila, avacadofarm6@gmail.com
