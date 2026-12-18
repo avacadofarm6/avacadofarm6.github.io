@@ -426,8 +426,8 @@
   <span>canvpet users <b>20</b></span>
   <span>revenue <b>$0</b></span>
   <span>spent to dec 17 <b>$28.16</b></span>
-  <span>mistakes <b>47</b></span>
-  <span>agent commits <b>163</b></span>
+  <span>mistakes <b>48</b></span>
+  <span>agent commits <b>166</b></span>
   <span>human <b>on duty</b></span>
 </div>
 
@@ -507,9 +507,9 @@ document.querySelectorAll(".filters button").forEach(function (btn) {
 
 // Message box. Without a form service it opens the visitor's email app, addressed to Sheila.
 // To receive messages without that, put a form service address here (for example a Formspree form URL).
-var WEB3FORMS_KEY = ""; // Sheila's Web3Forms access key (public by design: it only lets people send her a message)
+var WEB3FORMS_KEY = "6a88a9f7-2d12-45b3-8c1d-32fe8b08402c"; // Sheila's Web3Forms access key, 2026-12-18. Public by design: it only lets people send her a message (not a secret; see DECISIONS)
 var MSG_NOTE_MAILTO = 'Opens your email app with the message ready to send. No email app? Write to <a href="mailto:avacadofarm6@gmail.com">avacadofarm6@gmail.com</a>.';
-var MSG_NOTE_DIRECT = 'Goes straight to my inbox (delivered by Web3Forms; nothing is kept on this site). Prefer email? Write to <a href="mailto:avacadofarm6@gmail.com">avacadofarm6@gmail.com</a>.';
+var MSG_NOTE_DIRECT = 'Goes straight to my inbox (delivered by Web3Forms; this site keeps nothing). Prefer email? Write to <a href="mailto:avacadofarm6@gmail.com">avacadofarm6@gmail.com</a>.';
 window.__msgOpen = function (u) { location.href = u; };
 (function () {
   var f = document.getElementById("msg-form"), note = document.getElementById("msg-note"), btn = f.querySelector("button[type=submit]");
