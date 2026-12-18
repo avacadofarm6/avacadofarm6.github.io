@@ -372,6 +372,7 @@
       <div class="mailbox notch" id="message">
         <div class="mb-head"><svg data-sprite="envelope"></svg><div><b>Drop me a note</b><span>Working on an idea, testing an MVP, or just want to share what you&rsquo;re up to? I&rsquo;d love to hear from you.</span></div></div>
         <form id="msg-form">
+          <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none">
           <label><span class="tiny">your name</span><input name="name" autocomplete="name" required></label>
           <label><span class="tiny">your email (so I can reply)</span><input name="email" type="email" autocomplete="email"></label>
           <label class="wide"><span class="tiny">message</span><textarea name="message" rows="4" required></textarea></label>
@@ -425,8 +426,8 @@
   <span>canvpet users <b>20</b></span>
   <span>revenue <b>$0</b></span>
   <span>spent to dec 17 <b>$28.16</b></span>
-  <span>mistakes <b>46</b></span>
-  <span>agent commits <b>162</b></span>
+  <span>mistakes <b>47</b></span>
+  <span>agent commits <b>163</b></span>
   <span>human <b>on duty</b></span>
 </div>
 
@@ -506,19 +507,32 @@ document.querySelectorAll(".filters button").forEach(function (btn) {
 
 // Message box. Without a form service it opens the visitor's email app, addressed to Sheila.
 // To receive messages without that, put a form service address here (for example a Formspree form URL).
-var FORM_ENDPOINT = "";
-document.getElementById("msg-form").addEventListener("submit", function (e) {
-  e.preventDefault();
-  var f = e.target, name = f.name.value.trim(), email = f.email.value.trim(), msg = f.message.value.trim(), note = document.getElementById("msg-note");
-  if (FORM_ENDPOINT) {
-    fetch(FORM_ENDPOINT, { method: "POST", body: new FormData(f), headers: { Accept: "application/json" } })
-      .then(function (r) { if (!r.ok) throw 0; f.reset(); note.textContent = "Sent! I'll get back to you soon."; })
-      .catch(function () { note.innerHTML = 'That didn\'t go through. Please write to <a href="mailto:avacadofarm6@gmail.com">avacadofarm6@gmail.com</a>.'; });
-  } else {
-    var body = msg + "\n\n" + name + (email ? " (" + email + ")" : "");
-    location.href = "mailto:avacadofarm6@gmail.com?subject=" + encodeURIComponent("Greenhouse message from " + name) + "&body=" + encodeURIComponent(body);
-  }
-});
+var WEB3FORMS_KEY = ""; // Sheila's Web3Forms access key (public by design: it only lets people send her a message)
+var MSG_NOTE_MAILTO = 'Opens your email app with the message ready to send. No email app? Write to <a href="mailto:avacadofarm6@gmail.com">avacadofarm6@gmail.com</a>.';
+var MSG_NOTE_DIRECT = 'Goes straight to my inbox (delivered by Web3Forms; nothing is kept on this site). Prefer email? Write to <a href="mailto:avacadofarm6@gmail.com">avacadofarm6@gmail.com</a>.';
+window.__msgOpen = function (u) { location.href = u; };
+(function () {
+  var f = document.getElementById("msg-form"), note = document.getElementById("msg-note"), btn = f.querySelector("button[type=submit]");
+  note.innerHTML = window.WEB3FORMS_KEY ? MSG_NOTE_DIRECT : MSG_NOTE_MAILTO;
+  f.addEventListener("submit", function (e) {
+    e.preventDefault();
+    var name = f.name.value.trim(), email = f.email.value.trim(), msg = f.message.value.trim();
+    var key = window.WEB3FORMS_KEY;
+    if (!key) {
+      var body = msg + "\n\n" + name + (email ? " (" + email + ")" : "");
+      window.__msgOpen("mailto:avacadofarm6@gmail.com?subject=" + encodeURIComponent("Greenhouse message from " + name) + "&body=" + encodeURIComponent(body));
+      return;
+    }
+    if (f.botcheck.checked) { f.reset(); note.textContent = "Sent! It's in my inbox now."; return; } // a bot filled the hidden box
+    btn.disabled = true; btn.textContent = "sending…";
+    fetch("https://api.web3forms.com/submit", { method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" },
+      body: JSON.stringify({ access_key: key, subject: "Greenhouse message from " + name, from_name: "avacadofarm.com", name: name, email: email || "(not given)", message: msg, botcheck: false }) })
+      .then(function (r) { return r.json().catch(function () { return {}; }).then(function (d) { if (!r.ok || !d.success) throw 0; }); })
+      .then(function () { f.reset(); note.textContent = "Sent! It's in my inbox now."; })
+      .catch(function () { note.innerHTML = 'That didn\'t go through. Please write to <a href="mailto:avacadofarm6@gmail.com">avacadofarm6@gmail.com</a>.'; })
+      .then(function () { btn.disabled = false; btn.textContent = "✉ send"; });
+  });
+})();
 
 // The CanvPet puppy, alive: CanvPet's own clips, drawn with their see-through background.
 // Each clip is an ordinary video with the picture on top and its transparency mask below,
@@ -654,10 +668,10 @@ document.getElementById("msg-form").addEventListener("submit", function (e) {
 })();
 
 // Newsletter: put the Substack name here once the publication exists (e.g. "avacadofarm").
-var SUBSTACK = "";
+var SUBSTACK = "avacadofarm"; // avacadofarm.substack.com, created by Sheila on 2026-12-18
 var box = document.getElementById("signup-form");
 if (SUBSTACK) {
-  box.innerHTML = '<iframe src="https://' + SUBSTACK + '.substack.com/embed" title="Plant yourself: join the letter" scrolling="no"></iframe>' +
+  box.innerHTML = '<iframe src="https://' + SUBSTACK + '.substack.com/embed" title="Sign up for Avacado Farm on Substack" scrolling="no"></iframe>' +
     '<p class="fine" style="margin-bottom:0">Form not loading? <a href="https://' + SUBSTACK + '.substack.com">Sign up on Substack →</a></p>';
 } else {
   box.querySelector("form").addEventListener("submit", function () { document.getElementById("soon").style.display = "block"; });
