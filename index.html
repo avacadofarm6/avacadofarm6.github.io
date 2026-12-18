@@ -112,17 +112,16 @@
   .crop { background: var(--panel); box-shadow: inset 0 0 0 3px var(--edge); }
   .crop[hidden] { display: none !important; }
   .crop.feature { display: grid; grid-template-columns: 340px 1fr; margin-bottom: 18px; }
-  .crop.feature:has(.pup) { grid-template-columns: 460px 1fr; }
   .feature .pic { background: linear-gradient(#26381d 0 64%, #4a2f1c 64%); display: grid; place-items: end center; min-height: 320px; position: relative; overflow: hidden; }
   .feature .pic::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 36%; background: repeating-linear-gradient(0deg, rgba(0,0,0,.18) 0 4px, transparent 4px 12px); }
   .feature .pic.pup { cursor: pointer; }
-  .feature .pic.pup img, .feature .pic canvas { position: relative; z-index: 1; width: min(420px, 94%); height: auto; aspect-ratio: 1; margin-bottom: 14px; filter: drop-shadow(6px 6px 0 rgba(0,0,0,.35)); }
+  .feature .pic.pup img, .feature .pic canvas { position: relative; z-index: 1; width: min(340px, 100%); height: auto; aspect-ratio: 496 / 586; margin-bottom: 8px; filter: drop-shadow(6px 6px 0 rgba(0,0,0,.35)); }
   .pup-hint { position: absolute; z-index: 2; left: 0; right: 0; bottom: 8px; text-align: center; font: 11px "Silkscreen", monospace; text-transform: uppercase; letter-spacing: .05em; color: var(--cream); text-shadow: 2px 2px 0 var(--ink); pointer-events: none; }
   .pup-heart { position: absolute; z-index: 3; font: 26px/1 "Jersey", monospace; color: #ff6b8a; text-shadow: 2px 2px 0 var(--ink); pointer-events: none; animation: heart 1.3s ease-out forwards; }
   @keyframes heart { from { transform: translateY(0) scale(.6); opacity: 0; } 15% { opacity: 1; } to { transform: translateY(-60px) scale(1.1); opacity: 0; } }
   .feature .pic.game { background: #24441a; place-items: center; }
   .feature .pic.game::after { display: none; }
-  .feature .pic.game img { width: 200px; margin: 24px 0; image-rendering: pixelated; image-rendering: crisp-edges; box-shadow: 0 0 0 4px var(--ink), 8px 8px 0 4px rgba(0,0,0,.35); filter: none; }
+  .feature .pic.game iframe { display: block; width: 200px; height: 300px; border: 0; margin: 24px 0; background: #24441a; pointer-events: none; box-shadow: 0 0 0 4px var(--ink), 8px 8px 0 4px rgba(0,0,0,.35); }
   .feature .pic img { position: relative; z-index: 1; width: 250px; margin-bottom: 26px; filter: drop-shadow(6px 6px 0 rgba(0,0,0,.35)); }
   .feature .info { padding: 26px 30px; }
   .feature h3 { margin: 8px 0 4px; font-size: 50px; line-height: 1; font-weight: 400; }
@@ -207,9 +206,9 @@
   @media (max-width: 1000px) {
     .crops { grid-template-columns: repeat(2, 1fr); }
     .greenhouse .wrap { grid-template-columns: 1fr; }
-    .crop.feature, .crop.feature:has(.pup) { grid-template-columns: 1fr; }
+    .crop.feature { grid-template-columns: 1fr; }
     .feature .pic { min-height: 230px; }
-    .feature .pic.pup { min-height: 400px; }
+    .feature .pic.pup { min-height: 420px; }
   }
   @media (max-width: 720px) {
     .stage { height: 260px; }
@@ -276,7 +275,7 @@
         <button type="button" data-f="seed" aria-pressed="false">seeds<b>6</b></button>
       </div>
       <article class="crop feature notch" data-stage="growing">
-        <div class="pic pup" id="pup"><img id="pup-still" src="img/puppy/greet.webp" alt="CanvPet's golden retriever puppy"><canvas id="pup-canvas" width="480" height="480" hidden></canvas><span class="pup-hint" hidden>click to pet</span></div>
+        <div class="pic pup" id="pup"><img id="pup-still" src="img/puppy/greet.webp" alt="CanvPet's golden retriever puppy"><canvas id="pup-canvas" width="496" height="586" hidden></canvas><span class="pup-hint" hidden>click to pet</span></div>
         <div class="info">
           <span class="badge growing">● growing · live since Nov 12</span>
           <h3>CanvPet</h3>
@@ -299,7 +298,7 @@
         </div>
       </article>
       <article class="crop feature notch" data-stage="growing">
-        <div class="pic game"><img src="img/avocalanche.png" alt="A moment from Avocalanche: avocados falling from a tree toward a robot farmhand carrying a basket"></div>
+        <a class="pic game" href="avocalanche/" aria-label="Play Avocalanche"><iframe src="avocalanche/?embed" title="Avocalanche playing itself: avocados falling from a tree toward a robot farmhand with a basket" loading="lazy" tabindex="-1"></iframe></a>
         <div class="info">
           <span class="badge growing">● growing · free to play</span>
           <h3>Avocalanche</h3>
@@ -415,7 +414,7 @@
   <span>revenue <b>$0</b></span>
   <span>spent to dec 17 <b>$28.16</b></span>
   <span>mistakes <b>46</b></span>
-  <span>agent commits <b>157</b></span>
+  <span>agent commits <b>158</b></span>
   <span>human <b>on duty</b></span>
 </div>
 

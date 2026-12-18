@@ -52,6 +52,10 @@
   footer { padding: 10px 12px 12px; color: var(--muted); text-align: center; }
   footer a { color: var(--muted); }
   @media (prefers-reduced-motion: reduce) { .blink { animation: none; } }
+  html.embed body { background: transparent; overflow: hidden; }
+  html.embed .bar, html.embed footer, html.embed .screen { display: none !important; }
+  html.embed main { display: block; }
+  html.embed .frame { box-shadow: none; cursor: default; }
 </style>
 </head>
 <body>
@@ -91,6 +95,9 @@
 var W = 100, H = 150, GROUND = 136;
 var cv = document.getElementById("cv"), ctx = cv.getContext("2d"), frame = document.getElementById("game");
 var qs = new URLSearchParams(location.search), AUTO = qs.has("autoplay");
+// ?embed: just the game playing itself, for the card on the farm page
+var EMBED = qs.has("embed") || !!window.AVO_EMBED;
+if (EMBED) document.documentElement.classList.add("embed");
 
 /* ---------- seeded random (a fixed ?seed= makes test runs repeatable) ---------- */
 var seed = qs.has("seed") ? (parseInt(qs.get("seed"), 10) || 1) : (Date.now() % 2147483647);
@@ -179,7 +186,7 @@ var canopy = document.createElement("canvas"); canopy.width = W; canopy.height =
 /* ---------- sound (tiny beeps made in the browser) ---------- */
 var AC = null;
 function beep(freqs, len, type, vol) {
-  if (muted) return;
+  if (muted || EMBED || (G && G.demo)) return; // the game playing itself stays quiet
   try {
     AC = AC || new (window.AudioContext || window.webkitAudioContext)();
     if (AC.state === "suspended") AC.resume();
@@ -352,6 +359,7 @@ document.addEventListener("keydown", function (e) {
 
 /* ---------- sizing: as big as fits, keeping the pixels sharp ---------- */
 function fit() {
+  if (EMBED) { frame.style.width = window.innerWidth + "px"; frame.style.height = window.innerHeight + "px"; return; }
   var avail = Math.min(window.innerWidth - 24, 640), availH = window.innerHeight - 44 - 52;
   var sc = Math.max(1, Math.min(avail / W, availH / H));
   if (sc >= 3) sc = Math.floor(sc * 2) / 2;
