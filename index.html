@@ -76,7 +76,7 @@
   .spot::after { content: attr(data-tip); position: absolute; left: 50%; bottom: calc(100% + 8px); transform: translateX(-50%); white-space: nowrap; background: var(--cream); color: var(--ink); font: 12px/1.2 "Silkscreen", monospace; text-transform: uppercase; padding: 7px 10px; border: 3px solid var(--ink); box-shadow: 3px 3px 0 var(--ink); opacity: 0; pointer-events: none; transition: opacity .1s; }
   .spot:hover::after, .spot:focus-visible::after { opacity: 1; }
   .spot:hover, .spot:focus-visible { box-shadow: 0 0 0 2px rgba(255,255,255,.6) inset; }
-  .seasons { position: absolute; right: 12px; bottom: 12px; z-index: 4; display: flex; gap: 4px; padding: 4px; background: rgba(15,23,11,.72); }
+  .seasons { position: absolute; left: 50%; transform: translateX(-50%); bottom: 12px; z-index: 4; display: flex; gap: 4px; padding: 4px; background: rgba(15,23,11,.72); }
   .seasons button { white-space: nowrap; font: inherit; font-size: 11px; letter-spacing: .04em; text-transform: uppercase; color: #dfe6cf; background: transparent; border: 2px solid transparent; padding: 4px 7px; cursor: pointer; }
   .seasons button:hover { border-color: rgba(255,255,255,.35); }
   .seasons .sep { width: 2px; margin: 3px 4px; background: rgba(255,255,255,.25); }
@@ -213,6 +213,18 @@
   .pit-cell { display: grid; justify-items: center; padding-top: 2px; }
   .pit-cell canvas { width: 144px; height: 208px; image-rendering: pixelated; image-rendering: crisp-edges; }
   .why-text p { margin: 0 0 12px; }
+  .yt { max-width: 560px; margin: 6px 0 22px; }
+  .yt-play { position: relative; display: block; width: 100%; aspect-ratio: 16 / 9; padding: 0; border: 0; background: #111; cursor: pointer; overflow: hidden;
+    box-shadow: 0 0 0 3px var(--ink), 0 0 0 6px var(--edge), 8px 8px 0 6px rgba(0,0,0,.35); }
+  .yt-play img { display: block; width: 100%; height: 100%; object-fit: cover; filter: saturate(1.05); transition: transform .3s; }
+  .yt-play:hover img { transform: scale(1.03); }
+  .yt-btn { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 76px; height: 54px; display: grid; place-items: center; padding-left: 4px;
+    font: 28px/1 "Jersey", monospace; color: var(--ink); background: var(--lamp); box-shadow: 0 0 0 3px var(--ink), 5px 5px 0 3px rgba(0,0,0,.4); }
+  .yt-play:hover .yt-btn { background: #ffe08a; }
+  .yt-title { position: absolute; left: 0; right: 0; bottom: 0; padding: 26px 14px 10px; text-align: left; font: 22px/1.1 "Jersey", monospace; color: #fff;
+    text-shadow: 2px 2px 0 var(--ink); background: linear-gradient(transparent, rgba(0,0,0,.75)); }
+  .yt iframe { display: block; width: 100%; aspect-ratio: 16 / 9; border: 0; box-shadow: 0 0 0 3px var(--ink), 0 0 0 6px var(--edge), 8px 8px 0 6px rgba(0,0,0,.35); }
+  .farmer .yt-cap { margin: 14px 0 0; font-size: 18px; color: var(--muted); }
   .portrait { background: linear-gradient(#5fb8ef 0 60%, #e8eff8 60%); box-shadow: inset 0 0 0 4px var(--ink); height: 240px; display: grid; place-items: end center; }
   .portrait svg { width: 132px; height: 176px; margin-bottom: 26px; }
   .farmer p { margin: 0 0 14px; font-size: 23px; color: #dcd8c0; max-width: 720px; }
@@ -250,7 +262,7 @@
     .radio span { white-space: normal; }
     .radio .lbl, .hud-l { display: none; }
     .hud-r { left: 10px; right: 10px; text-align: center; font-size: 10px; }
-    .seasons { right: 50%; transform: translateX(50%); bottom: 6px; gap: 0; padding: 2px; }
+    .seasons { bottom: 6px; gap: 0; padding: 2px; }
     .seasons button { font-size: 9px; padding: 3px 4px; letter-spacing: 0; }
     .seasons .sep { margin: 2px 3px; }
   }
@@ -424,6 +436,14 @@
           <div class="why-text" id="why">
           <p><b class="why-h">Why &ldquo;av<span class="oops-s">a</span>cado&rdquo;?</b> It all started with a typo. By the time I noticed, the farm had a domain, an email address, a game and a GitHub account, all spelled with an a. So I kept it. A lot of entrepreneurship is running into the unexpected (often called a &ldquo;mistake&rdquo;) and embracing it wholeheartedly. I even wrote <a href="https://doi.org/10.1093/acrefore/9780190224851.013.466">a book chapter on that</a>.</p>
           <p>And why an avocado farm? Because you can grow a tree from the pit of an avocado you just ate: a few toothpicks, a cup of water and some patience. Ideas can start that small too.</p>
+          <div class="yt" id="yt">
+            <button class="yt-play" type="button" aria-label="Play the video How to Grow an Avocado from Seed (loads YouTube)">
+              <img src="https://i.ytimg.com/vi/FCIBbSJiDMI/hqdefault.jpg" alt="" loading="lazy">
+              <span class="yt-btn" aria-hidden="true">&#9654;</span>
+              <span class="yt-title">How to Grow an Avocado from Seed</span>
+            </button>
+            <p class="yt-cap">Want to try it? <a href="https://www.youtube.com/watch?v=FCIBbSJiDMI" target="_blank" rel="noopener">Watch on YouTube &#8599;</a></p>
+          </div>
           </div>
           <p>The farmhands are AI agents (Claude). They do the research, write the code, make the videos and keep the logs. Only the farmer can say yes to:</p>
           <div class="rules tiny"><span>spending money</span><span>anything public in my name</span><span>legal terms</span><span>accounts &amp; access</span><span>deleting things</span><span>budget: under $200/mo until revenue</span></div>
@@ -449,7 +469,7 @@
   <span>revenue <b>$0</b></span>
   <span>spent to dec 17 <b>$28.16</b></span>
   <span>mistakes <b>48</b></span>
-  <span>agent commits <b>168</b></span>
+  <span>agent commits <b>169</b></span>
   <span>human <b>on duty</b></span>
 </div>
 
@@ -693,6 +713,19 @@ window.__msgOpen = function (u) { location.href = u; };
   if (still) { frame(10); return; }
   new IntersectionObserver(function (es) { visible = es[0].isIntersecting; }).observe(cv);
   frame(0); requestAnimationFrame(loop);
+})();
+
+// The avocado video: a still and a play button until someone clicks, so YouTube only loads (and only sets cookies) for people who watch
+(function () {
+  var box = document.getElementById("yt"); if (!box) return;
+  box.querySelector(".yt-play").addEventListener("click", function () {
+    var f = document.createElement("iframe");
+    f.src = "https://www.youtube-nocookie.com/embed/FCIBbSJiDMI?autoplay=1&rel=0";
+    f.title = "How to Grow an Avocado from Seed (YouTube)";
+    f.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
+    f.allowFullscreen = true;
+    this.replaceWith(f);
+  });
 })();
 
 // Newsletter: put the Substack name here once the publication exists (e.g. "avacadofarm").
